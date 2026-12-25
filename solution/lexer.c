@@ -148,6 +148,10 @@ t_token *lex(char const *line)
             i++;
         if (!line[i])
             break;
+        if (line[i] == '&' && line[i + 1] != '&') {
+            free_tokens(head);
+            return (NULL);
+        }
         if (is_operator_char(line[i]))
             tok = lex_operator(line, &i);
         else {

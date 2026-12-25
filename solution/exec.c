@@ -34,6 +34,8 @@ int exec_simple(t_shell *sh, char **argv)
 int exec_node(t_shell *sh, t_node *node)
 {
     if (node->type == NODE_CMD) {
+        if (!node->argv[0])   /* redirections only: nothing to run yet */
+            return (0);
         if (is_builtin(node->argv[0]))
             return (run_builtin(sh, node->argv));
         return (exec_simple(sh, node->argv));

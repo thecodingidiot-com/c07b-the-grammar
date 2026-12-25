@@ -105,13 +105,13 @@ static t_node *parse_simple_command(t_token **cur)
         }
         else {
             if (!(*cur)->next || (*cur)->next->type != TOK_WORD)
-                return (NULL);
+                return (free_node(new_cmd_node(args.data, rhead)), NULL);
             append_redir(&rhead, &rtail, new_redir((*cur)->type, (*cur)->next->value));
             *cur = (*cur)->next->next;
         }
     }
     if (args.len == 0 && !rhead)
-        return (NULL);
+        return (free(args.data), NULL);
     return (new_cmd_node(args.data, rhead));
 }
 

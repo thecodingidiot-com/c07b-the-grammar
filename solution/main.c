@@ -33,7 +33,7 @@ static void run_line(t_shell *sh, char const *line)
         return;
     tokens = lex(line);
     if (!tokens) {
-        fprintf(stderr, "c07shell: syntax error: unterminated quote\n");
+        fprintf(stderr, "c07shell: syntax error: unterminated quote or single &\n");
         sh->last_status = 2;
         return;
     }
