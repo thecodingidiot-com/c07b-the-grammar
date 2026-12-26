@@ -69,6 +69,13 @@ int main(void)
     free_node(n);
     free_tokens(toks);
 
+    /* quoted and unquoted text splice into one word */
+    toks = lex("echo hi\"there\"");
+    n = parse(toks);
+    check_str("splice: argv[1] is 'hithere'", n->argv[1], "hithere");
+    free_node(n);
+    free_tokens(toks);
+
     /* pipe chain */
     toks = lex("a | b | c");
     n = parse(toks);
@@ -93,7 +100,7 @@ int main(void)
     /* && / || sequence */
     toks = lex("a && b || c");
     n = parse(toks);
-    check("and/or: root is NODE_OR (left-assoc, || binds last)", n->type, NODE_OR);
+    check("and/or: root is NODE_OR (equal precedence, left-assoc)", n->type, NODE_OR);
     check("and/or: root.left is NODE_AND", n->left->type, NODE_AND);
     free_node(n);
     free_tokens(toks);

@@ -1,7 +1,7 @@
 #!/bin/bash
 # c07 reference shell -- bash-comparison tester.
 # Each case is piped, as one script, to both our shell and to bash;
-# stdout, stderr, and exit status are diffed. Bash is the oracle.
+# stdout and exit status are diffed. Bash is the oracle.
 
 set -o pipefail
 
@@ -9,7 +9,7 @@ pass_count=0
 fail_count=0
 
 run_case() {
-    # $3 = "status_only" to skip stdout/stderr text comparison (used for
+    # $3 = "status_only" to skip the stdout comparison (used for
     # messages that are legitimately implementation-specific wording, e.g.
     # "command not found" -- every real shell phrases that differently).
     local label="$1"
